@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-ink-950 text-slate-200 antialiased;
+    /* Subtle layered radial glows for depth — not a flat AI-template gradient. */
+    background-image:
+      radial-gradient(60rem 60rem at 15% -10%, rgba(94, 234, 212, 0.08), transparent 60%),
+      radial-gradient(50rem 50rem at 100% 0%, rgba(167, 139, 250, 0.07), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  /* Visible, on-brand focus ring for keyboard users everywhere. */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-accent/70 ring-offset-2 ring-offset-ink-950;
+  }
+
+  ::selection {
+    @apply bg-accent/30 text-white;
+  }
+}
+
+@layer components {
+  /* A reusable "glass" surface used by cards across the app. */
+  .surface {
+    @apply rounded-2xl border border-white/[0.06] bg-white/[0.025] backdrop-blur-sm;
+  }
+
+  .surface-raised {
+    @apply rounded-2xl border border-white/[0.08] bg-ink-900/70 shadow-glow backdrop-blur-sm;
+  }
+}
+
+/* Thin, themed scrollbar. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(94, 234, 212, 0.25) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(94, 234, 212, 0.22);
+  border-radius: 9999px;
+}
